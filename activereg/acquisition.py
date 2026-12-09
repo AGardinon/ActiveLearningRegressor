@@ -153,6 +153,14 @@ def scalarize(
         mus: Mean predictions of shape (N, P).
         sigmas: Std predictions of shape (N, P).
         weights: Weight vector of shape (P,), non-negative, should sum to 1.
+            For ``augmented_chebyshev`` the weights act **inversely**: the
+            ``min`` term is limited by the property with the smallest
+            ``w_i * mu_tilde_i``, so a larger ``w_i`` moves the choice *away*
+            from property ``i`` (``[0.8, 0.2]`` favours the second property).
+            Near the corners (smallest weight below ~``rho``) the ``rho`` term
+            dominates and the direction flips back. Irrelevant for random
+            (Dirichlet) weights, which are symmetric; relevant for a fixed
+            ``weights:`` entry.
         y_min: Per-property minimum from training set, shape (P,).
         y_max: Per-property maximum from training set, shape (P,).
         method: Scalarization method — ``"augmented_chebyshev"`` or

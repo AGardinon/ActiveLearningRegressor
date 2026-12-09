@@ -332,7 +332,7 @@ Given a landscape, a batch of `q` points is chosen by one of:
 **What exists today:**
 
 - `IndependentMultiPropertyModel` (`activereg/mlmodel/_multi_property.py`) — a dict of independent single-property models sharing one interface, plus `wrap_single_property` for backwards compatibility.
-- ParEGO-style scalarization in `activereg/acquisition.py` — `scalarize()`, `WeightSampler`, and `compute_per_property_stats()`. Random per-cycle weight sampling turns the multi-property problem into a sequence of scalar ones, tracing out the Pareto front across cycles.
+- ParEGO-style scalarization in `activereg/acquisition.py` — `scalarize()`, `WeightSampler`, and `compute_per_property_stats()`. A new random weight for every acquired point turns the multi-property problem into a sequence of scalar ones, tracing out the Pareto front across the campaign (worked examples in `proof_of_concepts/multi_property/`).
 - `augmented_chebyshev` scalarization (default) applied in **quality space**, where each property is normalised so `0` = worst and `1` = best, consistent with the maximisation convention above.
 - Multi-property config variants alongside their single-property counterparts: `scripts/general_config/*_multiprop.yaml`.
 

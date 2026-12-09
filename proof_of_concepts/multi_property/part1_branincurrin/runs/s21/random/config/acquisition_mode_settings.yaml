@@ -1,0 +1,23 @@
+acquisition_parameters:
+- acquisition_mode: random
+  name: rnd
+- acquisition_mode: expected_improvement
+  name: parego_fixed
+  rho: 0.05
+  scalarization: augmented_chebyshev
+  target_variables:
+  - y1
+  - y2
+  weights:
+  - 0.5
+  - 0.5
+- acquisition_mode: expected_improvement
+  name: parego_a05
+  rho: 0.05
+  scalarization: augmented_chebyshev
+  target_variables:
+  - y1
+  - y2
+  weight_sampler:
+    alpha: 0.5
+    mode: dirichlet

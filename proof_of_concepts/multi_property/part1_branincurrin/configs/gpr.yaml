@@ -1,0 +1,12 @@
+# GPR as in the existing benchmarks/2D BraninCurrin runs
+ml_model: GPR
+model_parameters:
+  kernel: MATERN_W
+  alpha: 1e-10
+  normalize_y: true
+  log_transform: false
+  n_restarts_optimizer: 50
+  optimizer: fmin_l_bfgs_b
+grid_search:
+  perform_grid_search: false
+  every_n_points: 20

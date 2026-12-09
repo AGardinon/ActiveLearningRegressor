@@ -1,0 +1,24 @@
+# Part 2 arm: parego_fixed. run.sh overwrites experiment_name and SEED.
+experiment_name: runs/parego_fixed
+experiment_notes: "MOO POC part 2 (ZDT3 4D), arm parego_fixed"
+SEED: 13
+search_space_variables: [x1, x2, x3, x4]
+target_variables: [y1, y2]
+ground_truth_file: null
+experiment_evidence: null
+init_batch_size: 4
+init_sampling: random
+n_cycles: 25
+acquisition_protocol:
+  stage_1:
+    cycles: 25
+    acquisition_modes: [parego_fixed]
+    n_points: [4]
+batch_selection:
+  method: highest_landscape
+  method_params:
+    percentile: 90             # sampling_method defaults to fps: argmax first, then greedy maximin
+data_scaler: StandardScaler
+scaler_params: null
+landscape_penalization: null
+adaptive_refinement: null

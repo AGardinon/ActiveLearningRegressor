@@ -1,0 +1,31 @@
+SEED: 42
+acquisition_protocol:
+  stage_1:
+    acquisition_modes:
+    - parego_fixed
+    cycles: 25
+    n_points:
+    - 4
+adaptive_refinement: null
+batch_selection:
+  method: highest_landscape
+  method_params:
+    percentile: 90
+data_scaler: StandardScaler
+experiment_evidence: null
+experiment_name: runs/s42/parego_fixed
+experiment_notes: MOO POC part 2 (ZDT3 4D), arm parego_fixed
+ground_truth_file: null
+init_batch_size: 4
+init_sampling: random
+landscape_penalization: null
+n_cycles: 25
+scaler_params: null
+search_space_variables:
+- x1
+- x2
+- x3
+- x4
+target_variables:
+- y1
+- y2

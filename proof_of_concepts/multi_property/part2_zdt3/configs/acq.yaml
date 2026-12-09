@@ -1,0 +1,32 @@
+# Acquisition entries for part 2. Each bc_<arm>.yaml picks some of them by name.
+acquisition_parameters:
+- acquisition_mode: random
+  name: rnd
+- acquisition_mode: expected_improvement
+  name: ei_y1                   # single-property EI on y1
+  target_variable: y1
+- acquisition_mode: expected_improvement
+  name: ei_y2                   # single-property EI on y2
+  target_variable: y2
+- acquisition_mode: expected_improvement
+  name: parego_fixed            # one fixed direction: not expanded, the q points come from fps around it
+  target_variables: [y1, y2]
+  scalarization: augmented_chebyshev
+  rho: 0.05
+  weights: [0.5, 0.5]
+- acquisition_mode: expected_improvement
+  name: parego_a05              # q-ParEGO: a new Dirichlet(0.5) weight per point (favours the ends)
+  target_variables: [y1, y2]
+  scalarization: augmented_chebyshev
+  rho: 0.05
+  weight_sampler:
+    mode: dirichlet
+    alpha: 0.5
+- acquisition_mode: expected_improvement
+  name: parego_a5               # q-ParEGO: a new Dirichlet(5) weight per point (favours the middle)
+  target_variables: [y1, y2]
+  scalarization: augmented_chebyshev
+  rho: 0.05
+  weight_sampler:
+    mode: dirichlet
+    alpha: 5.0

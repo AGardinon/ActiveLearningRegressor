@@ -1,0 +1,9 @@
+# Keep the small result files of every run, ignore the rest (pools, models, scalers, logs).
+# The pools are regenerated from the seed by the notebook.
+runs/**
+!runs/*/
+!runs/*/*/
+!runs/*/*/train_points_data.csv
+!runs/*/*/benchmark_data.csv
+!runs/*/*/config/
+!runs/*/*/config/*.yaml

@@ -303,7 +303,7 @@ def validate_acquisition_params(
             if has_ws and has_w:
                 raise ValueError(
                     f"{label}: 'weight_sampler' and 'weights' are mutually "
-                    "exclusive. Use 'weight_sampler' for per-cycle random weights "
+                    "exclusive. Use 'weight_sampler' for per-point random weights "
                     "or 'weights' for a fixed vector."
                 )
             if not has_ws and not has_w:

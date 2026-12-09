@@ -322,23 +322,40 @@ Given a landscape, a batch of `q` points is chosen by one of:
 
 ## Multi-Property Optimization
 
-> **⚠️ Under development — documentation to be added.**
->
-> The implementation is merged and usable, but the API and configuration
-> schema may still change. Treat this section as a pointer, not a spec.
+`activereg` can optimise several properties in the same campaign. The aim is the set of best
+trade-offs (the Pareto front), not a single best point.
 
-`activereg` supports active learning campaigns that optimize several target properties jointly, rather than one at a time.
+**How it works.** One model is trained per property (`IndependentMultiPropertyModel`,
+`activereg/mlmodel/_multi_property.py`). A *joint* acquisition entry combines the properties into
+one score with `scalarize()` (`activereg/acquisition.py`) and runs the usual acquisition function on
+it. With `weight_sampler`, a new random weight is drawn for every acquired point (ParEGO), so the
+campaign spreads over the whole front. Single-property entries and batch selection work unchanged.
 
-**What exists today:**
+**Configuration.** A joint entry lists `target_variables` instead of `target_variable`:
 
-- `IndependentMultiPropertyModel` (`activereg/mlmodel/_multi_property.py`) — a dict of independent single-property models sharing one interface, plus `wrap_single_property` for backwards compatibility.
-- ParEGO-style scalarization in `activereg/acquisition.py` — `scalarize()`, `WeightSampler`, and `compute_per_property_stats()`. A new random weight for every acquired point turns the multi-property problem into a sequence of scalar ones, tracing out the Pareto front across the campaign (worked examples in `proof_of_concepts/multi_property/`).
-- `augmented_chebyshev` scalarization (default) applied in **quality space**, where each property is normalised so `0` = worst and `1` = best, consistent with the maximisation convention above.
-- Multi-property config variants alongside their single-property counterparts: `scripts/general_config/*_multiprop.yaml`.
+```yaml
+- name: parego_joint
+  acquisition_mode: expected_improvement
+  target_variables: [y1, y2]
+  scalarization: augmented_chebyshev   # or weighted_sum
+  rho: 0.05
+  weight_sampler:
+    mode: dirichlet
+    alpha: 0.5          # < 1 favours the ends of the front, > 1 its middle
+  # weights: [0.5, 0.5] # instead of weight_sampler: one fixed weight
+```
 
-**Not yet documented here:** the joint acquisition entry schema, weight-sampling options, per-property vs joint dispatch, and worked examples.
+Joint and per-property entries can be mixed in the same cycle (e.g. EI on `y1` + `parego_joint`).
+Templates: `scripts/general_config/*_multiprop.yaml`.
 
-Backwards compatibility is preserved throughout — single-property campaigns are unaffected, and all existing acquisition formulas and batch selectors operate unchanged on the scalarized 1-D landscape.
+**Good to know**
+- All properties are maximised. Each is normalised on the training set, so 0 = worst and 1 = best.
+- Random weights with `alpha: 0.5` did best in the worked examples. A fixed `weights:` entry aims at
+  a single trade-off, and works inversely: `[0.8, 0.2]` favours the **second** property (see the
+  `scalarize()` docstring).
+- Multi-property campaigns have been tested with `highest_landscape` batch selection only.
+
+Worked examples and results: [`proof_of_concepts/multi_property/`](proof_of_concepts/multi_property/README.md).
 
 ---
 
